@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    color: #1e2420;
+    background: #fceee9;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #dde6d5;
+}
+::-webkit-scrollbar-thumb {
+  background: #667b68;
+  border-radius: 3px;
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+
+.animate-fade-in-up   { animation: fadeInUp 0.7s ease forwards; }
+.animate-fade-in      { animation: fadeIn 0.8s ease forwards; }
+.animate-slide-in-left  { animation: slideInLeft 0.7s ease forwards; }
+.animate-slide-in-right { animation: slideInRight 0.7s ease forwards; }
+.animate-scale-in     { animation: scaleIn 0.6s ease forwards; }
+.animate-pulse-slow   { animation: pulse-slow 3s ease-in-out infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+
+.opacity-0-init { opacity: 0; }
+
+/* Hero overlay - dark sage tones */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(17, 23, 20, 0.88) 0%,
+    rgba(30, 36, 32, 0.78) 50%,
+    rgba(102, 123, 104, 0.25) 100%
+  );
+}
+
+/* Subtle grid pattern using sage */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(102, 123, 104, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(102, 123, 104, 0.12) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Glass on dark */
+.glass {
+  background: rgba(252, 238, 233, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(252, 238, 233, 0.12);
+}
+
+/* Glass on light */
+.glass-light {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(163, 184, 153, 0.3);
+}
+
+/* Card lift */
+.card-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(102, 123, 104, 0.18);
+}
+
+/* Line accents */
+.line-accent::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, #667b68, #a3b899);
+  margin-top: 12px;
+  border-radius: 2px;
+}
+.line-accent-center::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, #667b68, #a3b899);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Nav link underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #f8d3c5;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Gradient text - blush to sage */
+.gradient-text {
+  background: linear-gradient(135deg, #f8d3c5, #dde6d5, #a3b899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Sage gradient text for light backgrounds */
+.gradient-text-sage {
+  background: linear-gradient(135deg, #667b68, #a3b899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a3b899, transparent);
+}
